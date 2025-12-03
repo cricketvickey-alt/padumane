@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=1.0">
+    <title>Padumane - Grocery Delivery iPad App</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'AlimamaShuHeiTi-Bold';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/AlimamaShuHeiTi-Bold.otf');
+        }
+
+        @font-face {
+            font-family: 'MiSans-Regular';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/MiSans-Regular.ttf');
+        }
+
+        @font-face {
+            font-family: 'MiSans-Medium';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/MiSans-Medium.ttf');
+        }
+
+        @font-face {
+            font-family: 'MiSans-Bold';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/MiSans-Bold.ttf');
+        }
+
+        :root {
+            --primary-green: #4A9078;
+            --dark-green: #2E5C4D;
+            --accent-orange: #FF6B35;
+            --bg-color: #F9F9F7;
+            --card-bg: #FFFFFF;
+            --text-main: #2C3E50;
+            --text-light: #6E7A85;
+            --border-radius: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 1024px;
+            margin: 0 auto;
+            background-color: var(--bg-color);
+            font-family: 'MiSans-Regular', sans-serif;
+            color: var(--text-main);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        header {
+            height: 90px;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 48px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'AlimamaShuHeiTi-Bold', sans-serif;
+            font-size: 28px;
+            color: var(--primary-green);
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: var(--accent-orange);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-item {
+            font-family: 'MiSans-Medium', sans-serif;
+            font-size: 16px;
+            color: var(--text-main);
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-green);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            color: white;
+            padding: 0 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px;
+            border-radius: 0 0 40px 40px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            right: -50px;
+            top: -50px;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            right: 200px;
+            bottom: -100px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            width: 50%;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-family: 'AlimamaShuHeiTi-Bold', sans-serif;
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            margin-bottom: 32px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--accent-orange);
+            color: white;
+            font-family: 'MiSans-Bold', sans-serif;
+            font-size: 18px;
+            padding: 16px 40px;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .hero-visual {
+            width: 45%;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Simulated Tablet UI in Hero */
+        .tablet-mockup {
+            width: 240px;
+            height: 320px;
+            background: white;
+            border-radius: 24px;
+            padding: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            position: relative;
+            transform: rotate(-5deg);
+        }
+
+        .tablet-screen {
+            width: 100%;
+            height: 100%;
+            background: #F0F7F4;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 15px;
+        }
+
+        .mock-header {
+            height: 20px;
+            width: 60%;
+            background: #E0E0E0;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .mock-banner {
+            height: 80px;
+            width: 100%;
+            background: var(--accent-orange);
+            border-radius: 12px;
+            opacity: 0.8;
+        }
+
+        .mock-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .mock-card {
+            flex: 1;
+            height: 60px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .floating-icon {
+            position: absolute;
+            background: white;
+            padding: 15px;
+            border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            color: var(--primary-green);
+            font-size: 32px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .icon-1 {
+            top: 40px;
+            left: -20px;
+            animation-delay: 0s;
+        }
+
+        .icon-2 {
+            bottom: 60px;
+            right: 20px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Sections General */
+        .section-container {
+            padding: 0 48px;
+            margin-bottom: 60px;
+        }
+
+        .section-header {
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .section-title {
+            font-family: 'AlimamaShuHeiTi-Bold', sans-serif;
+            font-size: 32px;
+            color: var(--text-main);
+            position: relative;
+            padding-left: 16px;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 6px;
+            bottom: 6px;
+            width: 6px;
+            background-color: var(--accent-orange);
+            border-radius: 3px;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 32px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(74, 144, 120, 0.15);
+        }
+
+        .icon-box {
+            width: 64px;
+            height: 64px;
+            background: rgba(74, 144, 120, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: var(--primary-green);
+            font-size: 32px;
+        }
+
+        .feature-card h3 {
+            font-family: 'MiSans-Bold', sans-serif;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        /* Product Categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .category-card {
+            height: 180px;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover {
+            border: 2px solid var(--primary-green);
+            background: #F8FCFA;
+        }
+
+        .category-info h3 {
+            font-family: 'AlimamaShuHeiTi-Bold', sans-serif;
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: var(--dark-green);
+        }
+
+        .category-info p {
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        .category-visual {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .bg-milk {
+            background: #E3F2FD;
+            color: #1976D2;
+        }
+
+        .bg-eggs {
+            background: #FFF3E0;
+            color: #FF9800;
+        }
+
+        .bg-produce {
+            background: #E8F5E9;
+            color: #4CAF50;
+        }
+
+        .bg-essentials {
+            background: #F3E5F5;
+            color: #9C27B0;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .offer-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 24px;
+            position: relative;
+            border: 1px dashed var(--primary-green);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .discount-tag {
+            background: var(--accent-orange);
+            color: white;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            position: absolute;
+            top: -12px;
+        }
+
+        .offer-value {
+            font-family: 'AlimamaShuHeiTi-Bold', sans-serif;
+            font-size: 40px;
+            color: var(--primary-green);
+            margin: 16px 0 8px;
+        }
+
+        .offer-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .offer-desc {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* User Flow */
+        .flow-container {
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .flow-line {
+            position: absolute;
+            top: 65px;
+            left: 80px;
+            right: 80px;
+            height: 2px;
+            background: #E0E0E0;
+            z-index: 0;
+        }
+
+        .flow-step {
+            z-index: 1;
+            text-align: center;
+            width: 180px;
+        }
+
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border: 3px solid var(--primary-green);
+            color: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'MiSans-Bold', sans-serif;
+            font-size: 20px;
+            margin: 0 auto 16px;
+            box-shadow: 0 0 0 5px white;
+            /* Creates gap for line */
+        }
+
+        .flow-step.active .step-circle {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .step-title {
+            font-weight: bold;
+            margin-bottom: 4px;
+            font-size: 18px;
+        }
+
+        .step-desc {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* Admin Panel Preview */
+        .admin-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .admin-card {
+            background: #2C3E50;
+            color: white;
+            padding: 24px;
+            border-radius: var(--border-radius);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 180px;
+        }
+
+        .admin-icon {
+            background: rgba(255, 255, 255, 0.1);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--accent-orange);
+        }
+
+        .admin-title {
+            font-size: 18px;
+            font-family: 'MiSans-Bold', sans-serif;
+        }
+
+        .admin-stat {
+            font-size: 32px;
+            font-family: 'AlimamaShuHeiTi-Bold', sans-serif;
+            margin-top: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-green);
+            color: white;
+            padding: 60px 48px 30px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h2 {
+            font-family: 'AlimamaShuHeiTi-Bold', sans-serif;
+            font-size: 28px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-brand p {
+            opacity: 0.7;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .footer-col h4 {
+            font-family: 'MiSans-Bold', sans-serif;
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent-orange);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            opacity: 0.8;
+            font-size: 15px;
+            transition: opacity 0.2s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0.6;
+            font-size: 14px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-icons i {
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .social-icons i:hover {
+            color: var(--accent-orange);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="ri-leaf-fill"></i>
+            Padumane
+        </div>
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active">Home</a>
+            <a href="#" class="nav-item">Features</a>
+            <a href="#" class="nav-item">Products</a>
+            <a href="#" class="nav-item">Admin Panel</a>
+        </nav>
+        <div style="display: flex; gap: 16px;">
+            <div
+                style="width: 44px; height: 44px; border-radius: 50%; background: var(--bg-color); display: flex; align-items: center; justify-content: center; color: var(--text-main);">
+                <i class="ri-search-line" style="font-size: 20px;"></i>
+            </div>
+            <div
+                style="width: 44px; height: 44px; border-radius: 50%; background: var(--bg-color); display: flex; align-items: center; justify-content: center; color: var(--text-main); position: relative;">
+                <i class="ri-shopping-cart-2-line" style="font-size: 20px;"></i>
+                <span
+                    style="position: absolute; top: -2px; right: -2px; background: var(--accent-orange); color: white; font-size: 10px; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">2</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Farm Fresh Goods,<br>Delivered to You.</h1>
+            <p class="hero-subtitle">Experience the seamless convenience of Padumane. Manage subscriptions, secure
+                wallet payments, and biometric login all in one place.</p>
+            <a href="#" class="cta-button">
+                Download App <i class="ri-arrow-right-line" style="margin-left: 8px;"></i>
+            </a>
+        </div>
+        <div class="hero-visual">
+            <!-- CSS Mockup Illustration -->
+            <div class="tablet-mockup">
+                <div class="tablet-screen">
+                    <div class="mock-header"></div>
+                    <div class="mock-banner"></div>
+                    <div class="mock-row">
+                        <div class="mock-card"></div>
+                        <div class="mock-card"></div>
+                    </div>
+                    <div class="mock-row">
+                        <div class="mock-card" style="flex:2;"></div>
+                    </div>
+                    <div class="mock-row" style="margin-top: auto;">
+                        <div class="mock-card" style="height: 40px; background: var(--primary-green);"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="floating-icon icon-1">
+                <i class="ri-shield-check-line"></i>
+            </div>
+            <div class="floating-icon icon-2">
+                <i class="ri-truck-line"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section-container">
+        <div class="section-header">
+            <h2 class="section-title">Smart Features</h2>
+            <a href="#" style="color: var(--primary-green); font-weight: bold; font-size: 14px;">View All <i
+                    class="ri-arrow-right-line"></i></a>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon-box">
+                    <i class="ri-calendar-check-line"></i>
+                </div>
+                <h3>Smart Subscription</h3>
+                <p>Automate your daily essentials. Pause, resume, or modify your grocery subscription anytime with a
+                    tap.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box">
+                    <i class="ri-wallet-3-line"></i>
+                </div>
+                <h3>Integrated Wallet</h3>
+                <p>Secure digital wallet for instant payments, easy top-ups, and tracking your monthly grocery expenses.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box">
+                    <i class="ri-fingerprint-line"></i>
+                </div>
+                <h3>Biometric Login</h3>
+                <p>Enhanced security with FaceID and fingerprint authentication ensuring your account data stays safe.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section class="section-container">
+        <div class="section-header">
+            <h2 class="section-title">Explore Categories</h2>
+        </div>
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="category-info">
+                    <h3>Fresh Milk</h3>
+                    <p>Farm fresh, organic dairy</p>
+                    <span
+                        style="display: inline-block; margin-top: 16px; color: var(--primary-green); font-weight: bold; font-size: 14px;">Shop
+                        Now</span>
+                </div>
+                <div class="category-visual bg-milk">
+                    <i class="ri-drop-line"></i>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-info">
+                    <h3>Organic Eggs</h3>
+                    <p>Free-range & nutrient rich</p>
+                    <span
+                        style="display: inline-block; margin-top: 16px; color: var(--primary-green); font-weight: bold; font-size: 14px;">Shop
+                        Now</span>
+                </div>
+                <div class="category-visual bg-eggs">
+                    <i class="ri-egg-line"></i>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-info">
+                    <h3>Fresh Produce</h3>
+                    <p>Vegetables & seasonal fruits</p>
+                    <span
+                        style="display: inline-block; margin-top: 16px; color: var(--primary-green); font-weight: bold; font-size: 14px;">Shop
+                        Now</span>
+                </div>
+                <div class="category-visual bg-produce">
+                    <i class="ri-plant-line"></i>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-info">
+                    <h3>Daily Essentials</h3>
+                    <p>Pantry staples & more</p>
+                    <span
+                        style="display: inline-block; margin-top: 16px; color: var(--primary-green); font-weight: bold; font-size: 14px;">Shop
+                        Now</span>
+                </div>
+                <div class="category-visual bg-essentials">
+                    <i class="ri-shopping-bag-3-line"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing & Offers -->
+    <section class="section-container">
+        <div class="section-header">
+            <h2 class="section-title">Exclusive Offers</h2>
+        </div>
+        <div class="pricing-grid">
+            <div class="offer-card">
+                <span class="discount-tag">New User</span>
+                <div class="offer-value">20%</div>
+                <div class="offer-title">Welcome Discount</div>
+                <p class="offer-desc">Flat 20% off on your first 3 orders with code NEW20.</p>
+            </div>
+            <div class="offer-card" style="background: #EAFBF4; border: 1px solid var(--primary-green);">
+                <span class="discount-tag" style="background: var(--primary-green);">Premium</span>
+                <div class="offer-value">Free</div>
+                <div class="offer-title">Delivery Pass</div>
+                <p class="offer-desc">Get unlimited free delivery on orders above $20.</p>
+            </div>
+            <div class="offer-card">
+                <span class="discount-tag">Cashback</span>
+                <div class="offer-value">15%</div>
+                <div class="offer-title">Wallet Top-up</div>
+                <p class="offer-desc">Get 15% cashback when you top up $100 or more.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Flow -->
+    <section class="section-container">
+        <div class="section-header">
+            <h2 class="section-title">How It Works</h2>
+        </div>
+        <div class="flow-container">
+            <div class="flow-line"></div>
+            <div class="flow-step active">
+                <div class="step-circle">1</div>
+                <div class="step-title">Select</div>
+                <p class="step-desc">Browse fresh items</p>
+            </div>
+            <div class="flow-step active">
+                <div class="step-circle">2</div>
+                <div class="step-title">Cart</div>
+                <p class="step-desc">Add to your basket</p>
+            </div>
+            <div class="flow-step">
+                <div class="step-circle">3</div>
+                <div class="step-title">Pay</div>
+                <p class="step-desc">Secure wallet checkout</p>
+            </div>
+            <div class="flow-step">
+                <div class="step-circle">4</div>
+                <div class="step-title">Receive</div>
+                <p class="step-desc">Fast doorstep delivery</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Features -->
+    <section class="section-container">
+        <div class="section-header">
+            <h2 class="section-title">Admin Control Panel</h2>
+            <p style="color:var(--text-light); margin-bottom: 5px;">Powerful tools for store managers</p>
+        </div>
+        <div class="admin-preview">
+            <div class="admin-card">
+                <div style="display:flex; justify-content:space-between; align-items:start;">
+                    <div class="admin-icon"><i class="ri-dashboard-line"></i></div>
+                    <i class="ri-more-fill" style="opacity:0.5"></i>
+                </div>
+                <div>
+                    <div class="admin-title">Total Orders</div>
+                    <div class="admin-stat">1,248</div>
+                </div>
+            </div>
+            <div class="admin-card" style="background: #34495E;">
+                <div style="display:flex; justify-content:space-between; align-items:start;">
+                    <div class="admin-icon" style="color: #3498DB;"><i class="ri-user-settings-line"></i></div>
+                    <i class="ri-more-fill" style="opacity:0.5"></i>
+                </div>
+                <div>
+                    <div class="admin-title">Active Users</div>
+                    <div class="admin-stat">8,902</div>
+                </div>
+            </div>
+            <div class="admin-card" style="background: #27AE60;">
+                <div style="display:flex; justify-content:space-between; align-items:start;">
+                    <div class="admin-icon" style="color: #2ECC71; background: rgba(255,255,255,0.2);"><i
+                            class="ri-money-dollar-circle-line"></i></div>
+                    <i class="ri-more-fill" style="opacity:0.5"></i>
+                </div>
+                <div>
+                    <div class="admin-title">Revenue</div>
+                    <div class="admin-stat">$45k</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2><i class="ri-leaf-fill" style="color: var(--accent-orange);"></i> Padumane</h2>
+                <p>Your trusted partner for fresh groceries and daily essentials. Delivering health and happiness to
+                    your doorstep.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="#">support@padumane.com</a></li>
+                    <li><a href="#">+1 (800) 123-4567</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2024 Padumane Inc. All rights reserved.</div>
+            <div class="social-icons">
+                <i class="ri-facebook-circle-fill"></i>
+                <i class="ri-twitter-fill"></i>
+                <i class="ri-instagram-fill"></i>
+                <i class="ri-linkedin-fill"></i>
+            </div>
+        </div>
+    </footer>
+
+<script>
+// Viewport width breakpoints
+const BREAKPOINTS = {
+    MOBILE: 768,
+    TABLET: 1200,
+};
+function getDeviceType() {
+    const width = window.innerWidth;
+    return width < BREAKPOINTS.MOBILE ? 'mobile' :
+           width < BREAKPOINTS.TABLET ? 'tablet' : 'desktop';
+}
+function getTargetPage(deviceType) {
+    const pages = {
+        'mobile': 'index-mobile%20copy.html',
+        'tablet': 'index-ipad.html',
+        'desktop': 'index-desktop%20copy.html'
+    };
+    return pages[deviceType] || pages.desktop;
+}
+function maybeRedirect() {
+    const deviceType = getDeviceType();
+    const targetPage = getTargetPage(deviceType);
+    if (!window.location.href.endsWith(targetPage)) {
+        window.location.href = targetPage;
+    }
+}
+window.addEventListener('resize', () => {
+    setTimeout(maybeRedirect, 100);
+});
+window.addEventListener('DOMContentLoaded', maybeRedirect);
+</script>
+</body>
+
+</html>
